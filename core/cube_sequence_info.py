@@ -66,6 +66,7 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
             - filter_new_ranks: List[np.ndarray]
             - ideal_new_ranks: List[np.ndarray]
             - union_new_ranks: List[np.ndarray]
+            - cumulative_union_sizes: List[int]
             - FUI_union: np.ndarray
             - FUI_union_indexing: np.ndarray
             - x_vals: np.ndarray
@@ -148,7 +149,7 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
 
             R[i] = r1 + r2
 
-        elif order_type == 'square copies':
+        elif order_type in ['square copies', 'square rectangles']:
             Low_Bin = [0, 1, 2, 3]
             A1 = [x for x in A if x < 3]
             A2 = [x for x in A if x >= 3]
@@ -217,6 +218,7 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
     I_new = []
     U_new = []
     U = np.array([], dtype=int)
+    cumulative_union_sizes = []  # Track cumulative union size at each m
 
     kSize = np.zeros(N, dtype=int)
     FUI_Union = []
@@ -244,6 +246,7 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
         U_new.append(np.union1d(F_new[i], I_new[i]))
 
         U = np.unique(np.concatenate([U, F_ranks, I_ranks]))
+        cumulative_union_sizes.append(len(U))
 
         FUI_Union.extend(U_new[i].tolist())
         FUI_Idx.extend([i] * len(U_new[i]))
@@ -255,6 +258,7 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
     OP['filter_new_ranks'] = F_new
     OP['ideal_new_ranks'] = I_new
     OP['union_new_ranks'] = U_new
+    OP['cumulative_union_sizes'] = cumulative_union_sizes
     OP['FUI_union'] = np.array(FUI_Union, dtype=int)
     OP['FUI_union_indexing'] = np.array(FUI_Idx, dtype=int)
 
@@ -284,6 +288,26 @@ def cube_sequence_info(S: List[List[int]], order_type: str = 'lexicographic') ->
             else:
                 x = np.concatenate([x, x - m])
             y = np.concatenate([y, y + m])
+
+    elif order_type == 'square rectangles':
+        # Start with square copies coordinates
+        x = np.array([0, -r, r, 0])
+        y = np.array([0, r, r, 2*r])
+
+        for i in range(3, n + 1):
+            m = 3 * 2**(np.floor((i-1)/2) - 1) * r
+            if i % 2 == 0:
+                x = np.concatenate([x, x + m])
+            else:
+                x = np.concatenate([x, x - m])
+            y = np.concatenate([y, y + m])
+
+        # Apply 45° clockwise rotation about (0,0)
+        # Rotation matrix (without scaling): x' = x + y, y' = y - x
+        x_rot = x + y
+        y_rot = y - x
+        x = x_rot
+        y = y_rot
 
     elif order_type == '4-cube copies':
         x = np.array([0, -1.5*r, -0.5*r, 0.5*r, 1.5*r, -2.5*r, -1.5*r, -0.5*r,

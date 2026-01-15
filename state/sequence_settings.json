@@ -1,0 +1,19 @@
+{
+  "seq_n_value": 6,
+  "seq_m_values": "1:64",
+  "seq_allow_arrow_keys": true,
+  "seq_order_type": "square copies",
+  "seq_marker_size": 30,
+  "seq_show_past": true,
+  "seq_indicate_ud": true,
+  "seq_use_half_marker": true,
+  "seq_tail_length": 0,
+  "fui_show_union": true,
+  "fui_indicate_ud": true,
+  "fui_show_new": true,
+  "fui_indicate_ud_new": true,
+  "fui_connect_new": true,
+  "shad_identify_k": false,
+  "shad_k_value": 0,
+  "shad_indicator": "Square"
+}

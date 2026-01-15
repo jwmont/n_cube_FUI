@@ -1,0 +1,15 @@
+{
+  "col_background": "#fffef0",
+  "col_text": "#000000",
+  "col_input_background": "#f4f3dc",
+  "seq_initial_color": "#BEBEBE",
+  "seq_show_past_color": "#ffc800",
+  "seq_indicate_ud_color": "#9900ff",
+  "seq_tail_color": "#FF8C00",
+  "fui_show_union_color": "#5f82ec",
+  "fui_indicate_ud_color": "#00fffb",
+  "fui_show_new_color": "#00ff2a",
+  "fui_indicate_ud_new_color": "#ff0000",
+  "shad_shade_color": "#00ff2a",
+  "shad_indicate_color": "#ff0000"
+}
